@@ -1,0 +1,75 @@
+{
+  "fingerprint": "8abf7da12eeee5fb0e4a1293bfbf26402e4c38c0fc296df9be3befdf8213f35d",
+  "model": {
+    "family": "dino",
+    "repo": "IDEA-Research/grounding-dino-tiny",
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "prompt": "a butterfly. a moth.",
+    "score_floor": 0.05,
+    "text_threshold": 0.25,
+    "cuda_batch_size": 4,
+    "tf32": true,
+    "decode_text_labels": false
+  },
+  "preprocessing": {
+    "orientation": "exif_transpose",
+    "mode": "RGB",
+    "max_side": 1536
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0",
+      "Pillow": "11.3.0",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "device": "cuda",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "detector_dtype": "float32",
+    "qwen_dtype": "float16",
+    "batch_size": 4,
+    "tf32": true
+  },
+  "seed": 42,
+  "code_sha256": "ebd854b1e21710dbb1204e3b19fb793c211133537f36c33cf82fb1168ac296b5",
+  "load_seconds": 21.225575737999975,
+  "warmup_seconds": 3.914639439000041,
+  "warmup_error": null,
+  "processor": {
+    "processor_class": "GroundingDinoProcessor"
+  },
+  "image_processor": {
+    "_processor_class": "GroundingDinoProcessor",
+    "image_processor_type": "GroundingDinoImageProcessor",
+    "format": "coco_detection",
+    "do_resize": true,
+    "size": {
+      "longest_edge": 1333,
+      "shortest_edge": 800
+    },
+    "resample": 2,
+    "do_rescale": true,
+    "rescale_factor": 0.00392156862745098,
+    "do_normalize": true,
+    "do_convert_annotations": true,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "do_pad": true,
+    "pad_size": null
+  }
+}

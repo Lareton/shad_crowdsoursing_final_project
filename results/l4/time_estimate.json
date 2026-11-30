@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "model": "dino",
+      "measured_images": 400,
+      "mean_seconds": 0.4587519211975007,
+      "remaining_gold_minutes": 0.0,
+      "exam_minutes_if_selected": 3.058346141316671
+    },
+    {
+      "model": "owl",
+      "measured_images": 400,
+      "mean_seconds": 0.6384686561025003,
+      "remaining_gold_minutes": 0.0,
+      "exam_minutes_if_selected": 4.256457707350002
+    },
+    {
+      "model": "qwen",
+      "measured_images": 395,
+      "mean_seconds": 1.1139572210617104,
+      "remaining_gold_minutes": 0.09282976842180919,
+      "exam_minutes_if_selected": 7.426381473744736
+    }
+  ],
+  "remaining_gold_minutes": 0.09282976842180919,
+  "exam_minutes_range": [
+    3.058346141316671,
+    7.426381473744736
+  ],
+  "note": "Pilot extrapolation, not a guarantee. Excludes downloads/model loads; allow 30-50% reserve. Missing models are NOT included in the total."
+}

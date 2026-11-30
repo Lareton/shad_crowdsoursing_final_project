@@ -1,0 +1,80 @@
+{
+  "fingerprint": "310359d7863b9fa24ae01a700c5e14565aa21fe2136dc27a33966eeed558ed71",
+  "model": {
+    "family": "qwen",
+    "repo": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "prompt": "Locate every real adult butterfly and moth in this image. Both daytime butterflies and nocturnal moths count. Do not include caterpillars, pupae, other insects, shadows, drawings or background. Give one tight bounding box per individual, including all visible wings, body, antennae and legs. For occluded or cropped individuals box only visible parts; do not infer hidden parts. Use [x_min,y_min,x_max,y_max] coordinates normalized to integers from 0 to 1000 relative to the entire image. Output ONLY a JSON object with this exact schema: {\"boxes\": [[x_min,y_min,x_max,y_max], ...]}. If no adult butterflies or moths are visible, output {\"boxes\": []}.",
+    "max_new_tokens": 1536,
+    "image_size": {
+      "shortest_edge": 65536,
+      "longest_edge": 1048576
+    },
+    "cuda_batch_size": 8,
+    "cuda_bfloat16": true,
+    "batch_max_new_tokens": 384
+  },
+  "preprocessing": {
+    "orientation": "exif_transpose",
+    "mode": "RGB",
+    "max_side": 1536
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0",
+      "Pillow": "11.3.0",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "device": "cuda",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "detector_dtype": "float32",
+    "qwen_dtype": "bfloat16",
+    "batch_size": 8,
+    "tf32": false
+  },
+  "seed": 42,
+  "code_sha256": "ebd854b1e21710dbb1204e3b19fb793c211133537f36c33cf82fb1168ac296b5",
+  "load_seconds": 15.036954671000103,
+  "warmup_seconds": 7.2076035619999175,
+  "warmup_error": null,
+  "processor": {
+    "processor_class": "Qwen3VLProcessor"
+  },
+  "image_processor": {
+    "_processor_class": "Qwen3VLProcessor",
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "min_pixels": 65536,
+    "max_pixels": 1048576,
+    "size": {
+      "shortest_edge": 65536,
+      "longest_edge": 1048576
+    },
+    "do_resize": true,
+    "resample": 3,
+    "do_rescale": true,
+    "rescale_factor": 0.00392156862745098,
+    "do_normalize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "patch_size": 16,
+    "temporal_patch_size": 2,
+    "merge_size": 2,
+    "do_convert_rgb": true
+  }
+}

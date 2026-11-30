@@ -1,0 +1,9 @@
+{
+  "photo_id": 765052122,
+  "detections": [],
+  "raw_text": "```json\n{\n  \"boxes\": []\n}\n```",
+  "error": null,
+  "seconds": 3.395834588624993,
+  "image_sha256": "8854d522128c08f6ce62f04c953cd07cf5b776ef960b7ae567bced6ee76bcc79",
+  "fingerprint": "310359d7863b9fa24ae01a700c5e14565aa21fe2136dc27a33966eeed558ed71"
+}

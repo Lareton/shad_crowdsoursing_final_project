@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "preprocessing": {"orientation": "exif_transpose", "mode": "RGB", "max_side": 1536},
+  "models": {
+    "dino": {
+      "family": "dino",
+      "repo": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "prompt": "a butterfly. a moth.",
+      "score_floor": 0.05,
+      "text_threshold": 0.25
+    },
+    "owl": {
+      "family": "owl",
+      "repo": "google/owlv2-base-patch16-ensemble",
+      "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+      "prompt": ["a photo of a butterfly", "a photo of a moth"],
+      "score_floor": 0.03
+    },
+    "qwen": {
+      "family": "qwen",
+      "repo": "Qwen/Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "prompt": "Locate every real adult butterfly and moth in this image. Both daytime butterflies and nocturnal moths count. Do not include caterpillars, pupae, other insects, shadows, drawings or background. Give one tight bounding box per individual, including all visible wings, body, antennae and legs. For occluded or cropped individuals box only visible parts; do not infer hidden parts. Use [x_min,y_min,x_max,y_max] coordinates normalized to integers from 0 to 1000 relative to the entire image. Output ONLY a JSON object with this exact schema: {\"boxes\": [[x_min,y_min,x_max,y_max], ...]}. If no adult butterflies or moths are visible, output {\"boxes\": []}.",
+      "max_new_tokens": 1536,
+      "image_size": {"shortest_edge": 65536, "longest_edge": 1048576}
+    }
+  },
+  "experiments": [
+    {"name": "dino_base", "model": "dino", "threshold": 0.25, "nms_iou": 0.5, "baseline": null, "factor": null, "hypothesis": "Базовая конфигурация GroundingDINO; ищем дневных и ночных бабочек."},
+    {"name": "owl_base", "model": "owl", "threshold": 0.1, "nms_iou": 0.5, "baseline": null, "factor": null, "hypothesis": "Базовая конфигурация OWLv2 с двумя описаниями целевого класса."},
+    {"name": "qwen_base", "model": "qwen", "threshold": 0.0, "nms_iou": 0.5, "baseline": null, "factor": null, "hypothesis": "Базовая конфигурация Qwen с подробной инструкцией о границах видимых частей."},
+    {"name": "dino_threshold_015", "model": "dino", "threshold": 0.15, "nms_iou": 0.5, "baseline": "dino_base", "factor": "threshold", "hypothesis": "Снижение порога увеличит recall, но может увеличить ложные срабатывания и снизить precision."},
+    {"name": "dino_threshold_035", "model": "dino", "threshold": 0.35, "nms_iou": 0.5, "baseline": "dino_base", "factor": "threshold", "hypothesis": "Повышение порога уменьшит FP, но может пропустить мелких и частично закрытых бабочек."},
+    {"name": "dino_without_nms", "model": "dino", "threshold": 0.25, "nms_iou": null, "baseline": "dino_base", "factor": "nms_iou", "hypothesis": "Без NMS сохранятся перекрывающиеся объекты, но число дублирующих рамок и FP может вырасти."},
+    {"name": "owl_threshold_005", "model": "owl", "threshold": 0.05, "nms_iou": 0.5, "baseline": "owl_base", "factor": "threshold", "hypothesis": "Снижение порога повысит полноту обнаружения за счёт дополнительных ложных срабатываний."},
+    {"name": "owl_threshold_020", "model": "owl", "threshold": 0.2, "nms_iou": 0.5, "baseline": "owl_base", "factor": "threshold", "hypothesis": "Более строгий порог снизит FP на отрицательных фотографиях, возможно ценой recall."}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "photo_id": 752909681,
+  "detections": [
+    {
+      "box": {
+        "left": 0.38160883771242016,
+        "top": 0.2373547540609258,
+        "width": 0.37269607135559235,
+        "height": 0.6184601859724622
+      },
+      "score": 0.1855384111404419
+    }
+  ],
+  "raw_text": null,
+  "error": null,
+  "seconds": 0.6283768166249928,
+  "image_sha256": "e76414ba438e6535fbfca0c585aebff8bd1cb3a118ee630475d21b494a250a6c",
+  "fingerprint": "34180c00c87b605eea849d7096793bb885a5e035c1c56c458a08921541f26593"
+}

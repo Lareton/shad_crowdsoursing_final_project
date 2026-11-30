@@ -1,0 +1,81 @@
+{
+  "experiment": {
+    "name": "qwen_base",
+    "model": "qwen",
+    "threshold": 0.0,
+    "nms_iou": 0.5,
+    "baseline": null,
+    "factor": null,
+    "hypothesis": "Базовая конфигурация Qwen с подробной инструкцией о границах видимых частей."
+  },
+  "model": {
+    "family": "qwen",
+    "repo": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "prompt": "Locate every real adult butterfly and moth in this image. Both daytime butterflies and nocturnal moths count. Do not include caterpillars, pupae, other insects, shadows, drawings or background. Give one tight bounding box per individual, including all visible wings, body, antennae and legs. For occluded or cropped individuals box only visible parts; do not infer hidden parts. Use [x_min,y_min,x_max,y_max] coordinates normalized to integers from 0 to 1000 relative to the entire image. Output ONLY a JSON object with this exact schema: {\"boxes\": [[x_min,y_min,x_max,y_max], ...]}. If no adult butterflies or moths are visible, output {\"boxes\": []}.",
+    "max_new_tokens": 1536,
+    "image_size": {
+      "shortest_edge": 65536,
+      "longest_edge": 1048576
+    },
+    "cuda_batch_size": 8,
+    "cuda_bfloat16": true,
+    "batch_max_new_tokens": 384
+  },
+  "seed": 42,
+  "preprocessing": {
+    "orientation": "exif_transpose",
+    "mode": "RGB",
+    "max_side": 1536
+  },
+  "gold_sha256": "1d40930470c02168c2afe5e9e05272bd359b1961c4d5fd5db433beea2c46481b",
+  "code_sha256": "ebd854b1e21710dbb1204e3b19fb793c211133537f36c33cf82fb1168ac296b5",
+  "metrics": {
+    "experiment": "qwen_base",
+    "model": "qwen",
+    "images": 400,
+    "technical_errors": 5,
+    "tp_50": 331,
+    "fp_50": 86,
+    "fn_50": 68,
+    "precision_50": 0.7937649880095923,
+    "recall_50": 0.8295739348370927,
+    "f1_50": 0.8112745098039216,
+    "tp_75": 277,
+    "fp_75": 140,
+    "fn_75": 122,
+    "precision_75": 0.6642685851318945,
+    "recall_75": 0.6942355889724311,
+    "f1_75": 0.678921568627451,
+    "negative_images": 108,
+    "negative_fp": 61,
+    "negative_images_with_fp": 60,
+    "error_images_50": 84,
+    "object_errors_50": 154,
+    "seconds": 746.3637675743739,
+    "negative_fpr": 0.5555555555555556,
+    "mean_seconds": 1.8659094189359349
+  },
+  "all_gold_images_attempted": true,
+  "inference_environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0",
+      "Pillow": "11.3.0",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "device": "cuda",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "detector_dtype": "float32",
+    "qwen_dtype": "bfloat16",
+    "batch_size": 8,
+    "tf32": false
+  }
+}

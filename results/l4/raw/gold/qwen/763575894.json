@@ -1,0 +1,19 @@
+{
+  "photo_id": 763575894,
+  "detections": [
+    {
+      "box": {
+        "left": 0.214,
+        "top": 0.5,
+        "width": 0.18400000000000002,
+        "height": 0.127
+      },
+      "score": 1.0
+    }
+  ],
+  "raw_text": "```json\n{\n  \"boxes\": [\n    [214, 500, 398, 627]\n  ]\n}\n```",
+  "error": null,
+  "seconds": 3.4242000964999875,
+  "image_sha256": "509311bd30e3eca08e866872fd0c5fa7913dae5b0e7c3cb9f80aac4936d5f1e3",
+  "fingerprint": "310359d7863b9fa24ae01a700c5e14565aa21fe2136dc27a33966eeed558ed71"
+}

@@ -1,0 +1,5 @@
+*.py text eol=lf
+*.ipynb text eol=lf
+*.csv -text whitespace=cr-at-eol
+*.jsonl -text
+data/annotation/review_snapshot.csv -whitespace

@@ -1,0 +1,57 @@
+[
+  {
+    "experiment": "dino_threshold_015",
+    "baseline": "dino_base",
+    "factor": "threshold",
+    "hypothesis_before_run": "Снижение порога увеличит recall, но может увеличить ложные срабатывания и снизить precision.",
+    "delta_f1_50": -0.14409549623087092,
+    "delta_precision_50": -0.20404252912566456,
+    "delta_recall_50": 0.04761904761904767,
+    "delta_fp_50": 298,
+    "delta_fn_50": -19
+  },
+  {
+    "experiment": "dino_threshold_035",
+    "baseline": "dino_base",
+    "factor": "threshold",
+    "hypothesis_before_run": "Повышение порога уменьшит FP, но может пропустить мелких и частично закрытых бабочек.",
+    "delta_f1_50": -0.007472616868590021,
+    "delta_precision_50": 0.12641893751720334,
+    "delta_recall_50": -0.16040100250626566,
+    "delta_fp_50": -115,
+    "delta_fn_50": 64
+  },
+  {
+    "experiment": "dino_without_nms",
+    "baseline": "dino_base",
+    "factor": "nms_iou",
+    "hypothesis_before_run": "Без NMS сохранятся перекрывающиеся объекты, но число дублирующих рамок и FP может вырасти.",
+    "delta_f1_50": -0.31378477944252103,
+    "delta_precision_50": -0.3608130257410015,
+    "delta_recall_50": 0.005012531328320802,
+    "delta_fp_50": 792,
+    "delta_fn_50": -2
+  },
+  {
+    "experiment": "owl_threshold_005",
+    "baseline": "owl_base",
+    "factor": "threshold",
+    "hypothesis_before_run": "Снижение порога повысит полноту обнаружения за счёт дополнительных ложных срабатываний.",
+    "delta_f1_50": -0.19750314553904447,
+    "delta_precision_50": -0.17426517571884986,
+    "delta_recall_50": 0.02506265664160401,
+    "delta_fp_50": 851,
+    "delta_fn_50": -10
+  },
+  {
+    "experiment": "owl_threshold_020",
+    "baseline": "owl_base",
+    "factor": "threshold",
+    "hypothesis_before_run": "Более строгий порог снизит FP на отрицательных фотографиях, возможно ценой recall.",
+    "delta_f1_50": 0.1552220505187446,
+    "delta_precision_50": 0.2145617590770063,
+    "delta_recall_50": -0.07518796992481203,
+    "delta_fp_50": -362,
+    "delta_fn_50": 30
+  }
+]

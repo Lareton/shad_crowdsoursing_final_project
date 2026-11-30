@@ -1,0 +1,14 @@
+{
+  "images": 400,
+  "unique_ids": 400,
+  "boxes": 322,
+  "empty_images": 109,
+  "technical_errors": 0,
+  "bytes": 43059,
+  "sha256": "bbcfee17c0674598a011625dfa77453c9abd7e0a6fe5cf94fab1dd62c8672373",
+  "gold_f1_50_initial": 0.8112745098039216,
+  "gold_f1_50_after_recovery": 0.8541666666666666,
+  "automatically_recovered_exam_ids": [
+    97701
+  ]
+}
